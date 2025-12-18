@@ -17,4 +17,10 @@ public interface ProductoService {
 
     // Servicio para actualizar un producto
     ProductoResponseDTO actualizarProductoService(ProductoUpdateDTO productoUpdateDTO);
+
+    // Servicio para desactivar un producto
+    ProductoResponseDTO desactivarProductoService(Integer idProducto);
+
+    // Servicio para buscar un producto por id
+    ProductoResponseDTO buscarProductoId(Integer idProducto);
 }

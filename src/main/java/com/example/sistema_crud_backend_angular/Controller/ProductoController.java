@@ -48,4 +48,18 @@ public class ProductoController {
         ProductoResponseDTO productoResponseDTO = productoService.actualizarProductoService(productoUpdateDTO);
         return ResponseEntity.ok(productoResponseDTO);
     }
+
+    // Api para desactivar un producto
+    @PutMapping("/desactivarProducto/{idProducto}")
+    public ResponseEntity<ProductoResponseDTO> desactivarProductoController(
+            @PathVariable Integer idProducto
+    ){
+        return ResponseEntity.ok(productoService.desactivarProductoService(idProducto));
+    }
+
+    // Api para buscar un producto por id
+    @GetMapping("/buscarProducto/{idProducto}")
+    public ResponseEntity<ProductoResponseDTO> buscarProductoController(@PathVariable Integer idProducto){
+        return ResponseEntity.ok(productoService.buscarProductoId(idProducto));
+    }
 }

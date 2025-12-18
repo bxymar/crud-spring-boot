@@ -57,6 +57,30 @@ public class ProductoServicioImpl implements ProductoService {
         return convertirEntidadADTO(productoGuardar);
     }
 
+    @Override
+    public ProductoResponseDTO desactivarProductoService(Integer idProducto) {
+
+        Producto producto = productoRepository.findById(idProducto)
+                .orElseThrow(() -> new RuntimeException("El producto no existe"));
+
+        // Verificar si el producto tiene un estado activo ==> Por defecto devuelve un true
+        if (producto.getEstadoProducto()){
+            producto.setEstadoProducto(false);
+        }
+
+        Producto productoGuardar = productoRepository.save(producto);
+
+        return convertirEntidadADTO(productoGuardar);
+    }
+
+    @Override
+    public ProductoResponseDTO buscarProductoId(Integer idProducto) {
+        Producto producto = productoRepository.findById(idProducto)
+                .orElseThrow(() -> new RuntimeException("El producto no existe"));
+
+        return convertirEntidadADTO(producto);
+    }
+
     // Metodo para convertir de dto a entidad
     private Producto convertirDtoAEntidad(ProductoRequestDTO productoRequestDTO){
         Producto producto = new Producto();
@@ -79,11 +103,14 @@ public class ProductoServicioImpl implements ProductoService {
     private ProductoResponseDTO convertirEntidadADTO(Producto producto){
         ProductoResponseDTO productoResponseDTO = new ProductoResponseDTO();
 
+        productoResponseDTO.setIdProducto(producto.getIdProducto());
         productoResponseDTO.setNombreProducto(producto.getNombreProducto());
         productoResponseDTO.setPrecioVenta(producto.getPrecioVenta());
         productoResponseDTO.setPrecioCompra(producto.getPrecioCompra());
         productoResponseDTO.setProveedor(producto.getProveedorProductor());
         productoResponseDTO.setStock(producto.getStock());
+        productoResponseDTO.setCategoria(producto.getCategoria().getNombreCategoria());
+        productoResponseDTO.setIdCategoria(producto.getCategoria().getIdCategoria());
 
         return productoResponseDTO;
     }
